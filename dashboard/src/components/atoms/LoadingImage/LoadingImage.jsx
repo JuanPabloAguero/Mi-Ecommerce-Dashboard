@@ -15,11 +15,11 @@ function LoadingImage({ src, alt = '', size }) { {/* "size" (px) es opcional; si
       {/* La imagen siempre está en el DOM (transparente hasta que carga) para que el navegador la descargue */}
       <img
         className={`loading-image__img ${status === 'loaded' ? 'loading-image__img--loaded' : ''}`}
-        src={src}
-        alt={alt}
+        src={src} // URL de la imagen a cargar 
+        alt={alt} // se encarga de dar una descripción alternativa de la imagen
         loading="lazy" // en listas largas solo descarga las imágenes cercanas a la pantalla
         onLoad={() => setStatus('loaded')} // se ejecuta automáticamente cuando el navegador termina de descargar la imagen correctamente
-        onError={() => setStatus('error')} // se ejecuta automáticamente cuando el navegador no puede descargar la imagen
+        onError={() => setStatus('error')} // se ejecuta si la imagen falla al cargar
       />
     </div>
   );
