@@ -18,8 +18,8 @@ function LoadingImage({ src, alt = '', size }) { {/* "size" (px) es opcional; si
         src={src}
         alt={alt}
         loading="lazy" // en listas largas solo descarga las imágenes cercanas a la pantalla
-        onLoad={() => setStatus('loaded')}
-        onError={() => setStatus('error')}
+        onLoad={() => setStatus('loaded')} // se ejecuta automáticamente cuando el navegador termina de descargar la imagen correctamente
+        onError={() => setStatus('error')} // se ejecuta automáticamente cuando el navegador no puede descargar la imagen
       />
     </div>
   );
