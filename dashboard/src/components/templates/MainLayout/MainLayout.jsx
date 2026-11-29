@@ -10,11 +10,11 @@ import './MainLayout.css'; // estilos propios del layout
 // Las páginas de todas las rutas se cargan dentro del Main Area (en su sección Content)
 function MainLayout() {
   // Indica si el Sidebar está abierto; solo tiene efecto visual en pantallas de 1024px o menos
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false); // por defecto está cerrado
 
   // Elemento del Header donde las páginas colocan sus controles (ver HeaderActions).
   // Es un estado (y no un ref) para que el layout se vuelva a renderizar cuando el elemento ya existe
-  const [headerSlot, setHeaderSlot] = useState(null);
+  const [headerSlot, setHeaderSlot] = useState(null); // por defecto es null (no hay controles en el header)
 
   const { pathname } = useLocation(); // ruta actual (ej: "/products/7")
   const contentRef = useRef(null); // acceso al div de Content para controlar su scroll
@@ -25,14 +25,14 @@ function MainLayout() {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setSidebarOpen(false);
     };
-    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('keydown', handleKeyDown); // se ejecuta cuando se presiona una tecla
     return () => document.removeEventListener('keydown', handleKeyDown); // limpieza al desmontar
-  }, []);
+  }, []); // se ejecuta una vez al montar el componente
 
   // Al cambiar de página, el Content vuelve arriba (si no, conservaría el scroll de la página anterior)
   useEffect(() => {
-    contentRef.current?.scrollTo(0, 0);
-  }, [pathname]);
+    contentRef.current?.scrollTo(0, 0); // fuerza el scroll a la parte superior del Content
+  }, [pathname]); // se ejecuta cada vez que cambia la ruta
 
   return (
     <div className="layout">
@@ -46,14 +46,14 @@ function MainLayout() {
       <main className="main-area">
         {/* Header: fijo arriba, 72px; el botón de menú ahora vive acá adentro */}
         <Header
-          title={getRouteTitle(pathname, user)}
-          menuOpen={sidebarOpen}
-          onMenuClick={() => setSidebarOpen(true)}
+          title={getRouteTitle(pathname, user)} // título de la ruta actual
+          menuOpen={sidebarOpen} // indica si el menú está abierto
+          onMenuClick={() => setSidebarOpen(true)} // función que abre el menú
           actionsRef={setHeaderSlot} // guarda el elemento de acciones del Header
         />
 
         {/* Content: ocupa el resto de la altura y es lo único que scrollea */}
-        <div className="content" ref={contentRef}>
+        <div className="content" ref={contentRef}>  {/* ref={contentRef} permite controlar el scroll desde el layout */}
           <Outlet context={{ headerSlot }} /> {/* acá aparece Home, ProductsList, etc.; headerSlot lo leen las páginas con HeaderActions */}
         </div>
       </main>

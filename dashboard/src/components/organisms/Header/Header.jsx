@@ -10,8 +10,8 @@ function Header({ title, onMenuClick, menuOpen, actionsRef }) {
       <button
         className="menu-button"
         aria-label="Abrir menú"
-        aria-expanded={menuOpen}
-        onClick={onMenuClick}
+        aria-expanded={menuOpen} // indica si el menú está abierto
+        onClick={onMenuClick} // función que abre el menú
       >
         ☰
       </button>
@@ -19,7 +19,7 @@ function Header({ title, onMenuClick, menuOpen, actionsRef }) {
       <h1 className="header__title">{title}</h1>
 
       {/* Espacio vacío al margen derecho: cada página puede mostrar acá su búsqueda y botones */}
-      <div className="header__actions" ref={actionsRef} />
+      <div className="header__actions" ref={actionsRef} /> {/* punto de montaje (ref) donde HeaderActions inyecta los controles de cada página */}
     </header>
   );
 }

@@ -19,32 +19,32 @@ function ProductsList() {
     let cancelled = false; // evita actualizar el estado si la página ya se cerró
 
     getProducts()
-      .then((data) => {
-        if (!cancelled) setProducts(data);
+      .then((data) => { // si la promesa se cumple
+        if (!cancelled) setProducts(data); // si no está cancelado, se actualiza el estado con los datos de los productos
       })
-      .catch(() => {
-        if (!cancelled) setError(true);
+      .catch(() => { // si la promesa no se cumple
+        if (!cancelled) setError(true); // si no está cancelado, se actualiza el estado para mostrar el error
       });
 
     return () => {
       cancelled = true; // limpieza al desmontar
     };
-  }, []);
+  }, []); // se ejecuta solo una vez al montar la página
 
-  const loading = products === null && !error; // esperando respuesta de la API
+  const loading = products === null && !error; // esperando respuesta de la API, significa que no se recibieron los datos y no hay error
 
   // Filtrado: se recalcula en cada render a partir de los productos descargados y del texto buscado
   const query = normalizeText(search.trim()); // texto buscado, sin espacios en los bordes ni tildes
   const filteredProducts = products
     ? products.filter(
-        (product) =>
-          query === '' || // sin texto de búsqueda se muestran todos
-          // Coincide si el texto está contenido en alguno de estos campos (nombre, y bonus: descripción y categoría).
-          // Para buscar solo por nombre, dejar únicamente [product.name]
-          [product.name, product.description, product.category].some((field) =>
-            normalizeText(field).includes(query)
-          )
-      )
+      (product) =>
+        query === '' || // sin texto de búsqueda se muestran todos
+        // Coincide si el texto está contenido en alguno de estos campos (nombre, y bonus: descripción y categoría).
+        // Para buscar solo por nombre, dejar únicamente [product.name]
+        [product.name, product.description, product.category].some((field) =>
+          normalizeText(field).includes(query)
+        )
+    )
     : null; // todavía no hay productos
 
   return (
@@ -70,10 +70,10 @@ function ProductsList() {
       {/* Lista de productos (ya filtrada): cada fila lleva a /products/:id */}
       {filteredProducts && filteredProducts.length > 0 && (
         <ul className="productslist__list">
-          {filteredProducts.map((product) => (
-            <li key={product.id}>
+          {filteredProducts.map((product) => ( /* itera sobre los productos filtrados con map que retorna un <li> por producto*/
+            <li key={product.id}> {/* key única para cada producto*/}
               <ListItem
-                to={`/products/${product.id}`}
+                to={`/products/${product.id}`} // al hacer click en el producto, se navega a la página de detalle del producto
                 image={getImageUrl(product.image)}
                 title={product.name}
                 subtitle={`#${product.id}`}

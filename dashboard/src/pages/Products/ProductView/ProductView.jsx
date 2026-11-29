@@ -14,8 +14,7 @@ function ProductView() {
   const { id } = useParams(); // id tomado de la ruta /products/:id
   const navigate = useNavigate(); // para volver al listado después de eliminar
 
-  // Resultado de la carga: { id, product, categories } o { id, error }; se guarda junto con el id al que pertenece
-  const [loaded, setLoaded] = useState(null);
+  const [loaded, setLoaded] = useState(null); // Resultado de la carga: { id, product, categories } o { id, error }; se guarda junto con el id al que pertenece
   const [formVersion, setFormVersion] = useState(0); // al subir, el formulario se reinicia con los datos guardados
   const [saving, setSaving] = useState(false); // true mientras se envía el PUT
   const [saveStatus, setSaveStatus] = useState(null); // { type, text } del último intento de guardar
@@ -26,50 +25,50 @@ function ProductView() {
   useEffect(() => {
     let cancelled = false; // evita actualizar el estado si la página ya se cerró
 
-    Promise.all([getProduct(id), getCategories()])
-      .then(([product, categories]) => {
-        if (!cancelled) setLoaded({ id, product, categories });
+    Promise.all([getProduct(id), getCategories()]) // usa Promise.all para esperar ambas peticiones
+      .then(([product, categories]) => { // cuando ambas terminan bien
+        if (!cancelled) setLoaded({ id, product, categories }); // actualiza el estado con los datos
       })
-      .catch((error) => {
-        if (!cancelled) setLoaded({ id, error });
+      .catch((error) => { // si alguna falla
+        if (!cancelled) setLoaded({ id, error }); // guarda el error
       });
 
     return () => {
       cancelled = true; // limpieza al desmontar
     };
-  }, [id]);
+  }, [id]); //se ejecuta solo cuando cambia el id
 
   // Datos de ESTE producto, o null mientras carga (evita mostrar por un instante el producto anterior)
   const current = loaded?.id === id ? loaded : null;
   const product = current?.product;
 
   // Guardar: PUT con todos los atributos; si sale bien, el resumen y el formulario muestran los datos nuevos
-  const handleSave = async (payload) => {
-    setSaving(true);
-    setSaveStatus(null);
-    try {
-      const updated = await updateProduct(product.id, payload);
-      setLoaded({ ...current, product: updated });
-      setFormVersion((version) => version + 1);
-      setSaveStatus({ type: 'success', text: 'Cambios guardados.' });
-    } catch (error) {
-      setSaveStatus({ type: 'error', text: describeError(error) });
+  const handleSave = async (payload) => { // payload es el objeto con los datos del producto que se envían al PUT
+    setSaving(true); // mientras se envía el PUT
+    setSaveStatus(null); // mensaje de error eliminado
+    try { // intenta guardar el producto
+      const updated = await updateProduct(product.id, payload); // actualiza el producto
+      setLoaded({ ...current, product: updated }); // actualiza el estado con los datos actualizados
+      setFormVersion((version) => version + 1); // fuerza al formulario a reiniciarse con los nuevos datos
+      setSaveStatus({ type: 'success', text: 'Cambios guardados.' }); // mensaje de éxito
+    } catch (error) { // si falla
+      setSaveStatus({ type: 'error', text: describeError(error) }); // muestra el error
     } finally {
-      setSaving(false);
+      setSaving(false); // deja de mostrar el loading
     }
   };
 
   // Eliminar: pide confirmación, envía el DELETE y vuelve al listado
   const handleDelete = async () => {
-    if (!window.confirm(`¿Eliminar "${product.name}"? Esta acción no se puede deshacer.`)) return;
-    setDeleting(true);
-    setDeleteError(null);
-    try {
-      await deleteProduct(product.id);
-      navigate('/products');
-    } catch (error) {
-      setDeleteError(describeError(error)); // ej: 409 si el producto está asociado a órdenes
-      setDeleting(false);
+    if (!window.confirm(`¿Eliminar "${product.name}"? Esta acción no se puede deshacer.`)) return; // confirma la eliminación
+    setDeleting(true); // mientras se envía el DELETE
+    setDeleteError(null); // mensaje de error eliminado
+    try { // intenta eliminar el producto
+      await deleteProduct(product.id); // elimina el producto
+      navigate('/products'); // vuelve al listado
+    } catch (error) { // si falla
+      setDeleteError(describeError(error)); // muestra el error, por ej: 404 Not Found, 400 Bad Request, 401 Unauthorized, 500 Internal Server Error, etc.
+      setDeleting(false); // deja de mostrar el loading
     }
   };
 

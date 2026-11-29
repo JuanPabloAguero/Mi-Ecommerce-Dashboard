@@ -5,7 +5,7 @@ import './Sidebar.css'; // estilos propios del componente
 // Menú lateral (organismo del modelo atómico).
 // Recibe por props si está abierto (solo se usa en pantallas chicas) y cómo cerrarse
 function Sidebar({ isOpen, onClose }) {
-  const currentUser = useCurrentUser();
+  const currentUser = useCurrentUser(); // hook personalizado que obtiene el usuario actual para mostrar su nombre e inicial en el perfil
 
   return (
     // La clase "sidebar--open" lo muestra cuando se abre en pantallas de 1024px o menos
@@ -14,7 +14,7 @@ function Sidebar({ isOpen, onClose }) {
 
       {/* Al hacer clic en un enlace se cierra el Sidebar (útil en pantallas chicas) */}
       <nav className="sidebar__nav">
-        {/* Inicio apunta a /home (antes "/"); ya no necesita "end" porque /home no tiene rutas hijas */}
+        {/* Inicio apunta a /home (antes "/"); no necesita "end" porque /home no tiene rutas hijas */}
         <NavLink to="/home" className="sidebar__link" onClick={onClose}>
           <span className="sidebar__icon" aria-hidden="true">🏠</span> {/* ícono decorativo */}
           Inicio

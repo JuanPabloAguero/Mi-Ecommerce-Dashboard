@@ -9,23 +9,23 @@ import { getImageUrl } from '../../../utils/api'; // URL utilizable de la imagen
 // Convierte un producto de la API en los valores del formulario (todo como texto para poder editarlo libremente)
 function toFormValues(product) {
   return {
-    name: product.name ?? '',
-    price: String(product.price ?? 0),
-    stock: String(product.stock ?? 0),
-    description: product.description ?? '',
-    category: product.category ?? '', // '' = sin categoría
-    image: product.image ?? '',       // '' = sin imagen
-    isMostOrdered: Boolean(product.isMostOrdered),
+    name: product.name ?? '', // nombre del producto, o texto vacío si falta
+    price: String(product.price ?? 0), // precio convertido a texto (0 si falta)
+    stock: String(product.stock ?? 0), // stock convertido a texto (0 si falta)
+    description: product.description ?? '', // descripción, o texto vacío si falta
+    category: product.category ?? '', // categoría, o '' si no tiene
+    image: product.image ?? '',       // imagen, o '' si no tiene
+    isMostOrdered: Boolean(product.isMostOrdered), // asegura que sea true o false
   };
 }
 
 // Un campo numérico vacío cuenta como 0 (valor por defecto)
 function toInteger(text) {
-  const trimmed = String(text).trim();
-  return trimmed === '' ? 0 : Number(trimmed);
+  const trimmed = String(text).trim(); // convierte a texto y quita espacios al inicio y final
+  return trimmed === '' ? 0 : Number(trimmed); // si quedó vacío devuelve 0; si no, lo convierte a número
 }
 
-// Entero mayor o igual a 0 (si prefieres permitir decimales en el precio, usa Number.isFinite en lugar de Number.isInteger)
+// Entero mayor o igual a 0 (en caso de usar decimales en el precio, usar Number.isFinite en lugar de Number.isInteger)
 function isNonNegativeInteger(text) {
   const number = toInteger(text);
   return Number.isInteger(number) && number >= 0;
@@ -62,7 +62,7 @@ function ProductEditForm({ product, categories, saving, status, onSubmit }) {
   const [newImage, setNewImage] = useState(''); // URL escrita en "Nueva imagen", todavía sin agregar
   const [errors, setErrors] = useState({}); // mensajes de validación por campo
 
-  // Actualiza un solo campo; el resto queda igual
+  // Actualiza un solo campo; copia el objeto anterior (...prev) y reemplaza solo la propiedad [field] con value
   const setField = (field, value) => setValues((prev) => ({ ...prev, [field]: value }));
 
   // Pasa la URL escrita al producto (la imagen anterior, si había, se reemplaza)

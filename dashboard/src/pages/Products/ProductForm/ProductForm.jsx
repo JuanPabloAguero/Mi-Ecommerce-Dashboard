@@ -32,27 +32,27 @@ function ProductForm() {
     let cancelled = false; // evita actualizar el estado si la página ya se cerró
 
     getCategories()
-      .then((data) => {
-        if (!cancelled) setCategories(data);
+      .then((data) => { // si la petición fue exitosa
+        if (!cancelled) setCategories(data); // guardamos las categorías
       })
-      .catch((error) => {
-        if (!cancelled) setLoadError(describeError(error));
+      .catch((error) => { // si la petición falló
+        if (!cancelled) setLoadError(describeError(error)); // mostramos el error
       });
 
     return () => {
       cancelled = true; // limpieza al desmontar
     };
-  }, []);
+  }, []); // se ejecuta solo una vez al montar la página
 
   // Guardar: POST con todos los atributos; si sale bien, se abre la página del producto creado
-  const handleSave = async (payload) => {
-    setSaving(true);
-    setSaveStatus(null);
-    try {
+  const handleSave = async (payload) => { // payload es el objeto del producto a crear
+    setSaving(true); // indicamos que se está guardando
+    setSaveStatus(null); // limpiamos el estado de error previo
+    try { // try-catch para manejar errores en la petición
       const created = await createProduct(payload); // la API devuelve el producto con su id
-      navigate(`/products/${created.id}`);
-    } catch (error) {
-      setSaveStatus({ type: 'error', text: describeError(error) });
+      navigate(`/products/${created.id}`); // navegamos al detalle del producto creado
+    } catch (error) { // si la petición falló
+      setSaveStatus({ type: 'error', text: describeError(error) }); // mostramos el error
       setSaving(false); // solo se reactiva el botón si falló (si salió bien, la página se cierra)
     }
   };

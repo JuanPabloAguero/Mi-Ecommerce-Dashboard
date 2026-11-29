@@ -15,17 +15,17 @@ function Home() {
     let cancelled = false; // evita actualizar el estado si la página ya se cerró
 
     getSummary()
-      .then((data) => {
-        if (!cancelled) setSummary(data);
+      .then((data) => { // si la promesa se cumple
+        if (!cancelled) setSummary(data); // si no está cancelado, se actualiza el estado con los datos de resumen
       })
-      .catch(() => {
-        if (!cancelled) setError(true);
+      .catch(() => {  // si la promesa no se cumple
+        if (!cancelled) setError(true); // si no está cancelado, se actualiza el estado para mostrar el error
       });
 
     return () => {
       cancelled = true; // limpieza al desmontar
     };
-  }, []);
+  }, []); // se ejecuta solo una vez al montar la página
 
   return (
     <section className="home">
