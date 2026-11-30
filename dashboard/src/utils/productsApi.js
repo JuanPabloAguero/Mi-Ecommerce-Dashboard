@@ -1,13 +1,13 @@
-import { apiGet, apiRequest } from './api'; // peticiones a la API
+import { apiRequest } from './api'; // peticiones a la API
 
 // Lista completa de productos: GET /api/products
 export function getProducts() {
-  return apiGet('/products');
+  return apiRequest('/products');
 }
 
 // Un producto: GET /api/products/:id
 export function getProduct(id) {
-  return apiGet(`/products/${id}`);
+  return apiRequest(`/products/${id}`);
 }
 
 // Modifica un producto: PUT /api/products/:id (se envían todos sus atributos). Requiere token de administrador
