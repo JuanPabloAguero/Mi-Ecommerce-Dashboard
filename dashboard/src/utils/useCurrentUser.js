@@ -1,10 +1,9 @@
+import { useAuth } from '../context/useAuth'; // sesión real
+
 // Usuario por defecto mientras no haya sesiones
 const guestUser = { name: 'Usuario' };
 
-// Devuelve el usuario actual de la app.
-// Todavía no hay login en este sprint, por eso devuelve un usuario de ejemplo.
-// Cuando se implementen las sesiones solo hay que cambiar este hook (por ejemplo,
-// leyendo un contexto de autenticación): Header y Sidebar ya lo usan.
-export function useCurrentUser() {
-  return guestUser;
+export function useCurrentUser() { // hook personalizado para obtener el usuario actual
+  const { user } = useAuth(); // usuario autenticado (o null)
+  return user || guestUser; // Header y Sidebar no cambian; si no hay sesión, cae al usuario por defecto
 }

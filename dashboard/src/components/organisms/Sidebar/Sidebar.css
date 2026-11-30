@@ -56,6 +56,17 @@
   border-radius: 999px;     /* forma de pastilla como en el diseño */
 }
 
+/* Botón de cerrar sesión; reutiliza .sidebar__link y solo quita el estilo nativo de <button> */
+.sidebar__logout {
+  margin-top: 0.5rem;
+  width: 100%;
+  border: none;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
 /* Avatar circular provisorio con la inicial del usuario */
 .sidebar__avatar {
   display: inline-flex;

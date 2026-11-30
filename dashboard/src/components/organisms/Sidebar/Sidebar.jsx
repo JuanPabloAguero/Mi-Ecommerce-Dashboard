@@ -1,11 +1,13 @@
 import { NavLink } from 'react-router'; // enlace que marca con la clase "active" la ruta actual
 import { useCurrentUser } from '../../../utils/useCurrentUser'; // usuario actual (centralizado en utils)
+import { useAuth } from '../../../context/useAuth'; // acceso a logout para cerrar la sesión
 import './Sidebar.css'; // estilos propios del componente
 
 // Menú lateral (organismo del modelo atómico).
 // Recibe por props si está abierto (solo se usa en pantallas chicas) y cómo cerrarse
 function Sidebar({ isOpen, onClose }) {
   const currentUser = useCurrentUser(); // hook personalizado que obtiene el usuario actual para mostrar su nombre e inicial en el perfil
+  const { logout } = useAuth(); // función que borra la sesión (ProtectedRoute redirige a /login)
 
   return (
     // La clase "sidebar--open" lo muestra cuando se abre en pantallas de 1024px o menos
@@ -42,6 +44,12 @@ function Sidebar({ isOpen, onClose }) {
         </span>
         {currentUser.name}
       </NavLink>
+
+      {/* Botón para cerrar la sesión, debajo del perfil */}
+      <button type="button" className="sidebar__link sidebar__logout" onClick={logout}>
+        <span className="sidebar__icon" aria-hidden="true">🚪</span>
+        Cerrar sesión
+      </button>
     </aside>
   );
 }
