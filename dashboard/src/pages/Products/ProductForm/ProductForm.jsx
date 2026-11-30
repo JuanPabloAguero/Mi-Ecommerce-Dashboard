@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'; // estado local y efecto para cargar las categorías
-import { Navigate, useNavigate, useParams } from 'react-router'; // Navigate: redirige; useNavigate: ir a otra ruta por código; useParams: parámetros de la URL
+import { useNavigate } from 'react-router'; // useNavigate: ir a otra ruta por código
 import './ProductForm.css'; // estilos propios de la página
 import ProductEditForm from '../../../components/organisms/ProductEditForm/ProductEditForm'; // el mismo formulario de la US#9
 import { createProduct } from '../../../utils/productsApi'; // POST /api/products
@@ -19,7 +19,6 @@ const emptyProduct = {
 
 // Página ProductForm: alta de un nuevo producto (ruta /products/new)
 function ProductForm() {
-  const { id } = useParams(); // solo existe en /products/:id/edit; en /products/new es undefined
   const navigate = useNavigate(); // para ir al detalle del producto una vez creado
 
   const [categories, setCategories] = useState(null); // null mientras carga; después, el array de categorías
@@ -56,10 +55,6 @@ function ProductForm() {
       setSaving(false); // solo se reactiva el botón si falló (si salió bien, la página se cierra)
     }
   };
-
-  // Editar un producto existente se hace en su propia página (/products/:id), no acá:
-  // /products/:id/edit redirige para no mostrar un formulario de alta por error
-  if (id) return <Navigate to={`/products/${id}`} replace />;
 
   return (
     <section className="productform">

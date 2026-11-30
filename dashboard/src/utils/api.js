@@ -13,30 +13,30 @@ const API_TOKEN = import.meta.env.VITE_API_TOKEN || '';
 // Si la API responde con error, lanza un Error con el mensaje de la API,
 // el código HTTP en "status" y la lista de problemas en "details"
 export async function apiRequest(path, { method = 'GET', body } = {}) {
-  const headers = {};
-  if (body !== undefined) headers['Content-Type'] = 'application/json'; // solo cuando se envía un body
-  if (API_TOKEN) headers.Authorization = `Bearer ${API_TOKEN}`; // formato que espera verifyToken
+  const headers = {}; // Encabezados de la petición
+  if (body !== undefined) headers['Content-Type'] = 'application/json'; // añadir header para indicar body JSON 
+  if (API_TOKEN) headers.Authorization = `Bearer ${API_TOKEN}`; // formato que espera verifyToken para rutas protegidas
 
-  const res = await fetch(`${API_URL}${path}`, {
-    method,
-    headers,
-    body: body !== undefined ? JSON.stringify(body) : undefined,
+  const res = await fetch(`${API_URL}${path}`, { // petición genérica a la API
+    method, // método de la petición
+    headers, // encabezados de la petición
+    body: body !== undefined ? JSON.stringify(body) : undefined, // body de la petición
   });
 
   // Las respuestas de error de la API tienen la forma { error, details }
-  const data = await res.json().catch(() => null);
-  if (!res.ok) {
-    const error = new Error(data?.error || `Error ${res.status}`);
-    error.status = res.status;
-    error.details = data?.details || [];
-    throw error;
+  const data = await res.json().catch(() => null); // obtenemos la respuesta JSON
+  if (!res.ok) { // si la respuesta no es exitosa
+    const error = new Error(data?.error || `Error ${res.status}`); // creamos un error con el mensaje de la API
+    error.status = res.status; // añadimos el código HTTP
+    error.details = data?.details || []; // añadimos los detalles de la API
+    throw error; // lanzamos el error
   }
-  return data;
+  return data; // devolvemos la respuesta JSON
 }
 
 // GET a la API: devuelve el JSON o lanza un error si la respuesta no es exitosa
-export function apiGet(path) {
-  return apiRequest(path);
+export function apiGet(path) { // función genérica para GET a la API
+  return apiRequest(path); // devolvemos la respuesta JSON
 }
 
 // Convierte el campo "image" de un producto en una URL que el dashboard pueda cargar
