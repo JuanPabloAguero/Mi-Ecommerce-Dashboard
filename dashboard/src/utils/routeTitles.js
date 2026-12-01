@@ -12,7 +12,7 @@ const routeTitles = [
 
   { path: '/categories', title: 'Categorías' },
   { path: '/categories/new', title: 'Agregar categoría' },
-  { path: '/categories/:id', title: 'Detalle de categoría' },
+  { path: '/categories/:id', title: (user, params) => `Categorías > #${params.id}` }, // código de la categoría tomado de la URL
   { path: '/categories/:id/edit', title: 'Editar categoría' },
 
   { path: '/users', title: 'Usuarios' },

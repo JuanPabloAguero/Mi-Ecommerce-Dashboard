@@ -1,0 +1,27 @@
+/* Resumen de la categoría: mismo estilo tipográfico que ProductSummary */
+.category-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.category-summary__info {
+  min-width: 0; /* permite que un nombre largo se ajuste en lugar de desbordar */
+}
+
+.category-summary__name {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: normal;
+}
+
+.category-summary__data {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.category-summary__data strong {
+  font-size: 1.25rem;
+}
