@@ -1,0 +1,37 @@
+.user-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 640px;
+}
+
+.user-edit-form h2 {
+  margin: 1rem 0 0;
+  font-size: 1.5rem;
+  font-weight: normal;
+}
+
+.user-edit-form__hint {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.user-edit-form__status {
+  margin: 0;
+}
+
+.user-edit-form__status--error {
+  color: #ff8a80;
+}
+
+.user-edit-form__status--success {
+  color: #81c784;
+}
+
+.user-edit-form__buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}

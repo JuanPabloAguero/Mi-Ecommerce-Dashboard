@@ -17,7 +17,7 @@ const routeTitles = [
 
   { path: '/users', title: 'Usuarios' },
   { path: '/users/new', title: 'Agregar usuario' },
-  { path: '/users/:id', title: 'Detalle de usuario' },
+  { path: '/users/:id', title: (user, params) => `Usuarios > #${params.id}` }, // código del usuario tomado de la URL
   { path: '/users/:id/edit', title: 'Editar usuario' },
 
   { path: '/profile', title: 'Perfil' },

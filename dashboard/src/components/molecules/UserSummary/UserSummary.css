@@ -1,0 +1,46 @@
+/* Resumen del usuario: mismo estilo tipográfico que ProductSummary y CategorySummary */
+.user-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-summary__avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent);
+  font-size: 1.75rem;
+  font-weight: bold;
+}
+
+.user-summary__info {
+  min-width: 0; /* permite que un nombre o correo largo se ajuste en lugar de desbordar */
+}
+
+.user-summary__name {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: normal;
+}
+
+.user-summary__data {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.user-summary__data strong {
+  font-size: 1.1rem;
+}
+
+/* Rol como etiqueta, igual que la categoría en ProductSummary */
+.user-summary__role {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--accent);
+}

@@ -45,6 +45,12 @@ function Home() {
         <LinkButton to="/categories">Ver Listado</LinkButton>
         <LinkButton to="/categories/new">Agregar Categoría</LinkButton>
       </SummaryCard>
+
+      {/* Bloque de usuarios */}
+      <SummaryCard icon="👥" count={summary?.totalUsers} label="Usuarios">
+        <LinkButton to="/users">Ver Listado</LinkButton>
+        <LinkButton to="/users/new">Agregar Usuario</LinkButton>
+      </SummaryCard>
     </section>
   );
 }
