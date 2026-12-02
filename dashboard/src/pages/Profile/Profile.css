@@ -1,0 +1,191 @@
+/* Contenedor principal: bloques apilados con el mismo espaciado que Home */
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Tarjeta base reutilizada por los tres bloques de la página */
+.profile__card {
+  box-sizing: border-box;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  background: var(--surface);
+}
+
+/* Bloque 1: identidad a la izquierda, botón de edición a la derecha */
+.profile__hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.profile__identity {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.profile__avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--accent);
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.profile__identity-info {
+  min-width: 0; /* evita desbordes si el nombre o el correo son largos */
+}
+
+.profile__greeting {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.profile__name {
+  margin: 0 0 0.65rem;
+  font-size: 1.6rem;
+  font-weight: normal;
+  word-break: break-word;
+}
+
+.profile__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.95rem;
+}
+
+.profile__role {
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: var(--accent);
+  font-size: 0.85rem;
+}
+
+.profile__hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Bloque 2: tarjetas de fecha/hora y estado de sesión en dos columnas responsivas */
+.profile__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.profile__widget {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.profile__widget-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: normal;
+  opacity: 0.85;
+}
+
+.profile__clock {
+  font-size: 2rem;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums; /* evita que los dígitos salten al cambiar cada segundo */
+  letter-spacing: 0.03em;
+}
+
+.profile__date {
+  margin: 0;
+  opacity: 0.85;
+}
+
+.profile__session-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.profile__status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.18);
+}
+
+.profile__session-remaining {
+  margin: 0.25rem 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.profile__session-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* Bloque 3: notas rápidas personales */
+.profile__notes {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.profile__notes-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.profile__notes-hint {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.profile__notes-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  field-sizing: content; /* crece automáticamente con el texto; en navegadores antiguos usa rows=4 y scroll */
+  min-block-size: 5lh;
+  max-block-size: 16lh;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.85rem;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.profile__notes-input:focus {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.profile__notes-input::placeholder {
+  color: var(--text);
+  opacity: 0.45;
+}
