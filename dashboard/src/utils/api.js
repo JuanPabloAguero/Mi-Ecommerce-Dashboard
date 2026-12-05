@@ -7,6 +7,9 @@ export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/ap
 // Origen del servidor (sin "/api"): desde ahí Express sirve las imágenes estáticas (/images/...)
 export const API_ORIGIN = API_URL.replace(/\/api\/?$/, '');
 
+// URL del servidor WebSocket (reemplaza http/https por ws/wss en el mismo origen que la API)
+export const WS_URL = API_ORIGIN.replace(/^http/, 'ws');
+
 // Petición genérica a la API (GET por defecto). Devuelve el JSON de la respuesta.
 // Si la API responde con error, lanza un Error con el mensaje de la API,
 // el código HTTP en "status" y la lista de problemas en "details"

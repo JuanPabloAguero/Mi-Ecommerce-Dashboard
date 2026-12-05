@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react'; // estado de apertura, efec
 import { Outlet, useLocation } from 'react-router'; // Outlet: lugar donde se renderiza la página de la ruta actual; useLocation: URL actual
 import Sidebar from '../../organisms/Sidebar/Sidebar';
 import Header from '../../organisms/Header/Header'; // encabezado del Main Area
+import ActivityToast from '../../molecules/ActivityToast/ActivityToast'; // toasts de actividad en tiempo real
+import { RealtimeProvider } from '../../../context/RealtimeProvider'; // conexión WebSocket para presencia y actividad
 import { getRouteTitle } from '../../../utils/routeTitles'; // título del Header según la ruta
 import { useCurrentUser } from '../../../utils/useCurrentUser'; // usuario actual (para el saludo del Home)
 import './MainLayout.css'; // estilos propios del layout
@@ -35,29 +37,34 @@ function MainLayout() {
   }, [pathname]); // se ejecuta cada vez que cambia la ruta
 
   return (
-    <div className="layout">
-      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+    <RealtimeProvider>
+      <div className="layout">
+        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-      {/* Fondo oscuro detrás del Sidebar abierto; al hacer clic se cierra */}
-      {sidebarOpen && (
-        <div className="layout__backdrop" onClick={() => setSidebarOpen(false)} />
-      )}
+        {/* Fondo oscuro detrás del Sidebar abierto; al hacer clic se cierra */}
+        {sidebarOpen && (
+          <div className="layout__backdrop" onClick={() => setSidebarOpen(false)} />
+        )}
 
-      <main className="main-area">
-        {/* Header: fijo arriba, 72px; el botón de menú ahora vive acá adentro */}
-        <Header
-          title={getRouteTitle(pathname, user)} // título de la ruta actual
-          menuOpen={sidebarOpen} // indica si el menú está abierto
-          onMenuClick={() => setSidebarOpen(true)} // función que abre el menú
-          actionsRef={setHeaderSlot} // guarda el elemento de acciones del Header
-        />
+        <main className="main-area">
+          {/* Header: fijo arriba, 72px; el botón de menú ahora vive acá adentro */}
+          <Header
+            title={getRouteTitle(pathname, user)} // título de la ruta actual
+            menuOpen={sidebarOpen} // indica si el menú está abierto
+            onMenuClick={() => setSidebarOpen(true)} // función que abre el menú
+            actionsRef={setHeaderSlot} // guarda el elemento de acciones del Header
+          />
 
-        {/* Content: ocupa el resto de la altura y es lo único que scrollea */}
-        <div className="content" ref={contentRef}>  {/* ref={contentRef} permite controlar el scroll desde el layout */}
-          <Outlet context={{ headerSlot }} /> {/* acá aparece Home, ProductsList, etc.; headerSlot lo leen las páginas con HeaderActions */}
-        </div>
-      </main>
-    </div>
+          {/* Content: ocupa el resto de la altura y es lo único que scrollea */}
+          <div className="content" ref={contentRef}>  {/* ref={contentRef} permite controlar el scroll desde el layout */}
+            <Outlet context={{ headerSlot }} /> {/* acá aparece Home, ProductsList, etc.; headerSlot lo leen las páginas con HeaderActions */}
+          </div>
+        </main>
+
+        {/* Notificaciones flotantes de actividad en vivo */}
+        <ActivityToast />
+      </div>
+    </RealtimeProvider>
   );
 }
 
