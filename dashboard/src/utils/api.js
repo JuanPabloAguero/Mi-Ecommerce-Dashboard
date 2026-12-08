@@ -1,11 +1,14 @@
 import { getToken } from './tokenStorage'; // el token se lee de la sesión guardada en localStorage
 
 // URL base de la API REST de Express
-// Se lee de .env para no dejarla fija en el código; si no existe, usa la local.
-export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
+// Se lee de .env (o de las variables de entorno de Render); si no existe, usa la local.
+// Se limpian espacios y barras finales ("/") para evitar URLs duplicadas como ".../api//products".
+export const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000/api')
+  .trim()
+  .replace(/\/+$/, '');
 
 // Origen del servidor (sin "/api"): desde ahí Express sirve las imágenes estáticas (/images/...)
-export const API_ORIGIN = API_URL.replace(/\/api\/?$/, '');
+export const API_ORIGIN = API_URL.replace(/\/api$/, '');
 
 // URL del servidor WebSocket (reemplaza http/https por ws/wss en el mismo origen que la API)
 export const WS_URL = API_ORIGIN.replace(/^http/, 'ws');

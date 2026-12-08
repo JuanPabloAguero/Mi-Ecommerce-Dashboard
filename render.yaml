@@ -1,0 +1,31 @@
+# Blueprint de Render: define automáticamente cómo construir y servir el dashboard como Static Site.
+services:
+  # Servicio web estático (ideal para apps SPA hechas con React + Vite)
+  - type: web
+    name: mi-ecommerce-dashboard # Nombre del servicio en Render
+    runtime: static # Indica a Render que es un sitio estático (sin servidor Node en ejecución)
+    rootDir: dashboard # Carpeta donde vive el proyecto de Vite dentro del repositorio
+    buildCommand: npm ci && npm run build # Instala dependencias exactas del lockfile y compila para producción
+    staticPublishPath: dist # Carpeta generada por Vite que Render publicará (relativa a rootDir)
+
+    # Variables de entorno usadas durante el build en Render
+    envVars:
+      - key: NODE_VERSION # Fija la versión de Node compatible con Vite 8 (requiere Node >= 22.12)
+        value: "24"
+      - key: VITE_API_URL # URL pública del backend (ej: https://tu-backend.onrender.com/api)
+        sync: false # Render te pedirá completarla desde su panel para no guardarla fija en Git
+
+    # Cabeceras HTTP para optimizar la caché del navegador en producción
+    headers:
+      - path: /assets/* # Archivos con hash generados por Vite: se pueden cachear por 1 año
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /index.html # Evita que el navegador guarde una versión vieja tras un nuevo deploy
+        name: Cache-Control
+        value: no-cache
+
+    # Reglas de ruteo para Single Page Application (React Router)
+    routes:
+      - type: rewrite # Redirige internamente cualquier ruta inexistente a index.html (evita error 404 al recargar)
+        source: /*
+        destination: /index.html
