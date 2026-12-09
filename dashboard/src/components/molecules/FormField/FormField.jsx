@@ -9,7 +9,7 @@ function FormField({ label, htmlFor, error, children }) {
       {children}
       {/* Mensaje de validación, solo si hay error */}
       {error && (
-        <p id={htmlFor ? `${htmlFor}-error` : undefined} className="form-field__error" role="alert"> {/* aria-describedby si el htmlFor no existe*/}
+        <p id={htmlFor ? `${htmlFor}-error` : undefined} className="form-field__error" role="alert"> {/* id permite enlazar el error con aria-describedby desde el control */}
           {error}
         </p>
       )}

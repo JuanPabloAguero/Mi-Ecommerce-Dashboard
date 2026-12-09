@@ -7,6 +7,7 @@ import './LinkButton.css'; // estilos propios del componente
 function LinkButton({ to, icon, children }) {
   return (
     <Link to={to} className={`link-button ${icon ? 'link-button--has-icon' : ''}`}>
+      {/* aria-hidden evita que los lectores de pantalla anuncien el ícono decorativo */}
       {icon && <span className="link-button__icon" aria-hidden="true">{icon}</span>}
       <span className="link-button__label">{children}</span>
     </Link>

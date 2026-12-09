@@ -29,7 +29,7 @@ export async function apiRequest(path, { method = 'GET', body } = {}) {
   });
 
   // Las respuestas de error de la API tienen la forma { error, details }
-  const data = await res.json().catch(() => null); // obtenemos la respuesta JSON
+  const data = await res.json().catch(() => null); // obtenemos la respuesta JSON (o null si la respuesta no trae JSON válido)
   if (!res.ok) { // si la respuesta no es exitosa
     // 401 con token enviado = token vencido o inválido; se avisa a la app para cerrar la sesión.
     // Si no había token (ej: credenciales mal puestas en el login) no se avisa, para no entrar en bucles
@@ -45,8 +45,8 @@ export async function apiRequest(path, { method = 'GET', body } = {}) {
 // Convierte el campo "image" de un producto en una URL que el dashboard pueda cargar
 // (el dashboard corre en otro puerto, así que las rutas relativas necesitan el origen del servidor)
 export function getImageUrl(image) {
-  const value = (image || '').trim();
+  const value = (image || '').trim(); // evita errores con null/undefined y quita espacios extra
   if (value === '') return `${API_ORIGIN}/images/default-product.png`; // sin imagen: la de por defecto del servidor
-  if (/^(https?:)?\/\//.test(value) || value.startsWith('data:')) return value; // ya es una URL completa
-  return `${API_ORIGIN}${value.startsWith('/') ? '' : '/'}${value}`; // ruta relativa del servidor
+  if (/^(https?:)?\/\//.test(value) || value.startsWith('data:')) return value; // ya es una URL completa (http/https o data URI)
+  return `${API_ORIGIN}${value.startsWith('/') ? '' : '/'}${value}`; // ruta relativa del servidor (asegura una "/" entre origen y ruta)
 }

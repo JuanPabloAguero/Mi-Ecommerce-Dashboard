@@ -6,7 +6,7 @@ import { useAuth } from '../../context/useAuth'; // usuario en sesión
 import { getToken, getTokenExpiration } from '../../utils/tokenStorage'; // vencimiento del JWT
 import { formatUserDate, getRoleLabel } from '../../utils/usersApi'; // rol legible y fecha de creación
 
-const LOCALE = 'es-AR';
+const LOCALE = 'es-AR'; // configuración regional para formatos de fecha y hora
 
 // Devuelve saludo e ícono según la hora local del día
 function getGreeting(date) {
@@ -35,6 +35,7 @@ function formatClock(date) {
 function formatRemainingSession(msLeft) {
   if (msLeft <= 0) return 'Por vencer';
 
+  // Descompone los milisegundos restantes en horas, minutos y segundos
   const totalSeconds = Math.floor(msLeft / 1000);
   const hours = Math.floor(totalSeconds / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
@@ -114,14 +115,14 @@ function Profile() {
     }
   };
 
-  if (!user) return null;
+  if (!user) return null; // respaldo por si se renderiza sin sesión activa
 
   const greeting = getGreeting(now);
-  const initial = (user.name || '?').trim().charAt(0).toUpperCase();
-  const msLeft = expiresAt > 0 ? expiresAt - now.getTime() : 0;
+  const initial = (user.name || '?').trim().charAt(0).toUpperCase(); // inicial para el avatar
+  const msLeft = expiresAt > 0 ? expiresAt - now.getTime() : 0; // milisegundos hasta el vencimiento del JWT
   const expirationTime = expiresAt > 0
     ? new Intl.DateTimeFormat(LOCALE, { hour: '2-digit', minute: '2-digit' }).format(new Date(expiresAt))
-    : null;
+    : null; // hora legible de vencimiento (ej: "14:30")
 
   return (
     <section className="profile">

@@ -7,7 +7,7 @@ import { getSummary } from '../../utils/summaryApi'; // totales de productos y c
 // Página Home: resumen de la tienda con accesos directos a las funciones principales
 // (el saludo "¡Hola <nombre>!" lo muestra el Header, ver routeTitles.js)
 function Home() {
-  const [summary, setSummary] = useState(null); // { totalProducts, totalCategories } o null mientras carga
+  const [summary, setSummary] = useState(null); // { totalProducts, totalCategories, totalUsers } o null mientras carga
   const [error, setError] = useState(false); // true si la API no respondió
 
   // Al abrir la página se piden los totales a la API

@@ -8,7 +8,7 @@ import { AuthProvider } from './context/AuthProvider' // proveedor de la sesión
 // Se monta la app en el <div id="root"> de index.html
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    {/* BrowserRouter habilita el ruteo en toda la app (Routes, NavLink, useParams, etc.) */}
+    {/* BrowserRouter habilita el ruteo en toda la app (Routes, NavLink, etc.) */}
     <BrowserRouter>
       {/* AuthProvider va dentro del router y envuelve a App para que toda la app acceda a la sesión */}
       <AuthProvider>

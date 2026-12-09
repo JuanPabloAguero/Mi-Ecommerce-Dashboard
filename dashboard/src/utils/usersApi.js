@@ -14,13 +14,13 @@ export function getRoleLabel(role) {
 
 // Formatea el campo created_at (SQLite CURRENT_TIMESTAMP en UTC: "YYYY-MM-DD HH:MM:SS") a fecha local legible
 export function formatUserDate(dateString) {
-  if (!dateString) return 'Sin fecha';
+  if (!dateString) return 'Sin fecha'; // si no hay fecha guardada, muestra texto por defecto
   const normalized = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(dateString) // Valida que el string tenga el formato "YYYY-MM-DD HH:MM:SS"
     ? `${dateString.replace(' ', 'T')}Z` // Si es valido, lo formatea a "YYYY-MM-DDTHH:MM:SSZ"
     : dateString; // Si no es valido, devuelve el string original
   const date = new Date(normalized); // Crea un objeto Date a partir del string formateado
   if (Number.isNaN(date.getTime())) return dateString; // Si la fecha es invalida, devuelve el string original
-  return date.toLocaleString('es-AR', { dateStyle: 'medium', timeStyle: 'short' }); //Formatea la fecha a un formato local legible
+  return date.toLocaleString('es-AR', { dateStyle: 'medium', timeStyle: 'short' }); //Formatea la fecha a un formato local legible (zona horaria del navegador en es-AR)
   
 }
 

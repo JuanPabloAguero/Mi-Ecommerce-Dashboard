@@ -38,7 +38,7 @@ function Login() {
       <h1>Iniciar sesión</h1>
       {error && <p role="alert" className="login__error">{error}</p>}
       <label className="login__field">Email
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" />
+        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" /> {/* autoComplete facilita el gestor de contraseñas */}
       </label>
       <label className="login__field">Contraseña
         <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" />

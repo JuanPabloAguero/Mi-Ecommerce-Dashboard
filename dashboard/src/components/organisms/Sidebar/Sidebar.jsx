@@ -11,6 +11,7 @@ function Sidebar({ isOpen, onClose }) {
   const { logout } = useAuth(); // función que borra la sesión (ProtectedRoute redirige a /login)
   const { connected, onlineAdmins } = useRealtime(); // estado de conexión WS y lista de admins conectados
 
+  // Texto de estado según conexión WebSocket y cantidad de admins conectados
   const presenceLabel = connected
     ? `${onlineAdmins.length} ${onlineAdmins.length === 1 ? 'admin en línea' : 'admins en línea'}`
     : 'Sin conexión en vivo';
@@ -52,6 +53,7 @@ function Sidebar({ isOpen, onClose }) {
           <span className="sidebar__presence-title">{presenceLabel}</span>
         </div>
 
+        {/* Lista visible solo cuando el WebSocket está conectado y hay admins en línea */}
         {connected && onlineAdmins.length > 0 && (
           <ul className="sidebar__presence-list">
             {onlineAdmins.map((admin) => (

@@ -160,13 +160,14 @@ function UserEditForm({
     setTouched((prev) => ({ ...prev, [field]: true })); // Marca el campo como editado
 
     if (Object.keys(errors).length > 0) {
-      const nextFound = runValidation(nextValues); // Ejecuta la validación
+      const nextFound = runValidation(nextValues);
+      // Solo actualiza los campos que ya mostraban error para no adelantar errores nuevos
       setErrors((prev) => {
-        const updated = {}; // Objeto que almacenará los errores actualizados
+        const updated = {};
         for (const key of Object.keys(prev)) {
-          if (nextFound[key]) updated[key] = nextFound[key]; // Si el campo tiene error, se agrega al objeto
+          if (nextFound[key]) updated[key] = nextFound[key];
         }
-        return updated; // Devuelve los errores actualizados
+        return updated;
       });
     }
   };
@@ -260,6 +261,7 @@ function UserEditForm({
             autoComplete="new-password"
             required
             aria-invalid={errors.password ? 'true' : 'false'}
+            // Enlaza siempre la pista y, si hay error, también el mensaje de validación
             aria-describedby={
               errors.password ? 'user-password-error user-password-hint' : 'user-password-hint'
             }

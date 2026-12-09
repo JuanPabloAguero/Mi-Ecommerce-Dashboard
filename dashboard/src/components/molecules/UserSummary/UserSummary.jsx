@@ -5,7 +5,7 @@ import './UserSummary.css'; // estilos propios del componente
 // avatar inicial, nombre, identificador, correo electrónico, rol y fecha de creación.
 // Muestra los datos guardados en la API, no lo que se está escribiendo en el formulario
 function UserSummary({ user }) {
-  const initial = (user.name || '?').trim().charAt(0).toUpperCase();
+  const initial = (user.name || '?').trim().charAt(0).toUpperCase(); // primera letra del nombre para el avatar
 
   return (
     <div className="user-summary">

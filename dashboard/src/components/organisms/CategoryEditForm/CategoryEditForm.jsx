@@ -85,7 +85,7 @@ function CategoryEditForm({ category, existingCategories = [], saving, status, o
   };
 
   return (
-    <form className="category-edit-form" onSubmit={handleSubmit} noValidate>
+    <form className="category-edit-form" onSubmit={handleSubmit} noValidate> {/* noValidate usa la validación propia en lugar de la nativa */}
       <h2>Información</h2>
 
       <FormField label="Nombre" htmlFor="category-name" error={errors.name}>

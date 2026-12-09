@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'; // estado de apertura, efectos y referencia al Content
 import { Outlet, useLocation } from 'react-router'; // Outlet: lugar donde se renderiza la página de la ruta actual; useLocation: URL actual
-import Sidebar from '../../organisms/Sidebar/Sidebar';
+import Sidebar from '../../organisms/Sidebar/Sidebar'; // menú lateral de navegación
 import Header from '../../organisms/Header/Header'; // encabezado del Main Area
 import ActivityToast from '../../molecules/ActivityToast/ActivityToast'; // toasts de actividad en tiempo real
 import { RealtimeProvider } from '../../../context/RealtimeProvider'; // conexión WebSocket para presencia y actividad
@@ -20,14 +20,14 @@ function MainLayout() {
 
   const { pathname } = useLocation(); // ruta actual (ej: "/products/7")
   const contentRef = useRef(null); // acceso al div de Content para controlar su scroll
-  const user = useCurrentUser(); // usuario actual (por ahora de ejemplo, hasta que haya sesiones)
+  const user = useCurrentUser(); // usuario actual autenticado (o respaldo si no hay sesión)
 
   // Cierra el Sidebar al presionar Escape
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setSidebarOpen(false);
     };
-    document.addEventListener('keydown', handleKeyDown); // se ejecuta cuando se presiona una tecla
+    document.addEventListener('keydown', handleKeyDown); // escucha la tecla Escape en todo el documento
     return () => document.removeEventListener('keydown', handleKeyDown); // limpieza al desmontar
   }, []); // se ejecuta una vez al montar el componente
 
@@ -37,6 +37,7 @@ function MainLayout() {
   }, [pathname]); // se ejecuta cada vez que cambia la ruta
 
   return (
+    // Provee el estado en tiempo real (WS, admins en línea y toasts) a todo el layout
     <RealtimeProvider>
       <div className="layout">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />

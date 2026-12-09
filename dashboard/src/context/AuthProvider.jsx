@@ -6,8 +6,8 @@ import { getToken, getStoredUser, saveSession, clearSession, getTokenExpiration 
 // Lee la sesión guardada; si el token ya venció, la descarta (así no se "restaura" una sesión muerta)
 function loadSession() {
   const token = getToken();
-  if (!token || getTokenExpiration(token) <= Date.now()) {
-    clearSession();
+  if (!token || getTokenExpiration(token) <= Date.now()) { // sin token o ya vencido
+    clearSession(); // limpia datos residuales de localStorage
     return null;
   }
   return getStoredUser(); // si el token existe y no ha expirado, devuelve el usuario almacenado
@@ -20,9 +20,9 @@ export function AuthProvider({ children }) {
   // Inicia sesión: pide el token, exige rol admin (es un panel de administración) y guarda la sesión
   const login = useCallback(async (email, password) => {
     const { token, user: loggedUser } = await loginRequest(email, password);
-    if (loggedUser.role !== 'admin') {
+    if (loggedUser.role !== 'admin') { // bloquea el acceso a usuarios que no son administradores
       const error = new Error('Solo los administradores pueden acceder al dashboard');
-      error.status = 403;
+      error.status = 403; // código HTTP "Forbidden" (sin permisos)
       throw error; // no se guarda nada
     }
     saveSession(token, loggedUser); // persiste para sobrevivir a recargas
@@ -48,6 +48,6 @@ export function AuthProvider({ children }) {
   }, [user, logout]); // se ejecuta cuando cambia user o logout
 
   // useMemo evita re-renderizar a todos los consumidores si no cambió la sesión
-  const value = useMemo(() => ({ user, login, logout }), [user, login, logout]); // useMemo memoriza el valor para evitar re-renderizados innecesarios
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>; // devuelve el contexto con el valor memorizado
+  const value = useMemo(() => ({ user, login, logout }), [user, login, logout]);
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

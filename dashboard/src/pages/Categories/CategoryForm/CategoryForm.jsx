@@ -42,7 +42,7 @@ function CategoryForm() {
     setSaveStatus(null);
     try {
       const created = await createCategory(payload); // la API devuelve la categoría con su id
-      navigate(`/categories/${created.id}`);
+      navigate(`/categories/${created.id}`); // redirige al detalle de la categoría recién creada
     } catch (error) {
       setSaveStatus({ type: 'error', text: describeError(error) });
       setSaving(false); // solo se reactiva el botón si falló (si salió bien, la página se cierra)

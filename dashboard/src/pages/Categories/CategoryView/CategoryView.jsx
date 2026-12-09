@@ -24,7 +24,7 @@ function CategoryView() {
   useEffect(() => {
     let cancelled = false; // evita actualizar el estado si la página ya se cerró
 
-    Promise.all([getCategory(id), getCategories()])
+    Promise.all([getCategory(id), getCategories()]) // carga en paralelo el detalle y el listado completo
       .then(([category, categories]) => {
         if (!cancelled) setLoaded({ id, category, categories });
       })
@@ -50,7 +50,7 @@ function CategoryView() {
       setLoaded({
         ...current,
         category: updated,
-        categories: current.categories.map((item) =>
+        categories: current.categories.map((item) => // reemplaza la categoría editada en la lista de validación
           String(item.id) === String(updated.id) ? updated : item
         ),
       });

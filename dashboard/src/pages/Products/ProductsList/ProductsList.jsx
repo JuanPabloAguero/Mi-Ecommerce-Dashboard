@@ -39,9 +39,9 @@ function ProductsList() {
     ? products.filter(
       (product) =>
         query === '' || // sin texto de búsqueda se muestran todos
-        // Coincide si el texto está contenido en alguno de estos campos (nombre, y bonus: descripción y categoría).
+        // Coincide si el texto está contenido en alguno de estos campos (id, nombre, descripción y categoría).
         // Para buscar solo por nombre, dejar únicamente [product.name]
-        [product.name, product.description, product.category].some((field) =>
+        [product.id, product.name, product.description, product.category].some((field) =>
           normalizeText(field).includes(query)
         )
     )

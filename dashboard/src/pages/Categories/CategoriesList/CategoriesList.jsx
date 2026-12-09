@@ -38,7 +38,7 @@ function CategoriesList() {
     ? categories.filter(
       (category) =>
         query === '' || // sin texto de búsqueda se muestran todas
-        [category.name, category.id].some((field) =>
+        [category.name, category.id].some((field) => // busca coincidencia por nombre o por id
           normalizeText(field).includes(query)
         )
     )

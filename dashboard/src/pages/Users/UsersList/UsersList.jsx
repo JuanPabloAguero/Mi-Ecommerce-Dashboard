@@ -39,7 +39,7 @@ function UsersList() {
     ? users.filter(
       (user) =>
         query === '' ||
-        [user.id, user.name, user.email, user.role, getRoleLabel(user.role)].some((field) =>
+        [user.id, user.name, user.email, user.role, getRoleLabel(user.role)].some((field) => // busca por rol técnico o su etiqueta legible
           normalizeText(field).includes(query)
         )
     )

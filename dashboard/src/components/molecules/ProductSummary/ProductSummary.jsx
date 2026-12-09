@@ -15,7 +15,7 @@ function ProductSummary({ product }) {
 
         <div className="product-summary__data">
           <span><strong>#{product.id}</strong> identificador</span>
-          <span><strong>{Number(product.price).toLocaleString('es-AR')}</strong> precio</span>
+          <span><strong>{Number(product.price).toLocaleString('es-AR')}</strong> precio</span> {/* formatea el precio con separadores locales */}
           <span><strong>{product.stock}</strong> stock disponible</span>
           {/* La categoría es opcional: solo se muestra si el producto tiene una */}
           {product.category && <span className="product-summary__category">{product.category}</span>}

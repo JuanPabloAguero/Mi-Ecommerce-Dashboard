@@ -82,7 +82,7 @@ function ProductView() {
       {/* Estados de carga y de error */}
       {!current && <p>Cargando…</p>}
       {current?.error && (
-        <p role="alert" className="productview__error">
+        <p role="alert" className="productview__error"> {/* mensajes específicos para 404 (no existe) y 400 (id inválido) */}
           {current.error.status === 404
             ? 'Producto no encontrado.'
             : current.error.status === 400

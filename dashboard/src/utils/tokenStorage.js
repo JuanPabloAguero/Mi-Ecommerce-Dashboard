@@ -20,7 +20,7 @@ export function getStoredUser() {
 // guarda el token y el usuario en localStorage
 export function saveSession(token, user) {
   localStorage.setItem(TOKEN_KEY, token);
-  localStorage.setItem(USER_KEY, JSON.stringify(user));
+  localStorage.setItem(USER_KEY, JSON.stringify(user)); // serializa el objeto usuario a texto JSON
 }
 
 // elimina el token y el usuario de localStorage

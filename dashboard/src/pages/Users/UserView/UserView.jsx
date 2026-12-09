@@ -24,7 +24,7 @@ function UserView() {
   useEffect(() => {
     let cancelled = false; // evita actualizar el estado si la página ya se cerró
 
-    Promise.all([getUser(id), getUsers()])
+    Promise.all([getUser(id), getUsers()]) // carga en paralelo el detalle del usuario y el listado completo
       .then(([user, users]) => {
         if (!cancelled) setLoaded({ id, user, users });
       })
@@ -87,7 +87,7 @@ function UserView() {
       {/* Estados de carga y de error */}
       {!current && <p>Cargando…</p>}
       {current?.error && (
-        <p role="alert" className="userview__error">
+        <p role="alert" className="userview__error"> {/* mensajes específicos para 404 (no existe) y 400 (id inválido) */}
           {current.error.status === 404
             ? 'Usuario no encontrado.'
             : current.error.status === 400

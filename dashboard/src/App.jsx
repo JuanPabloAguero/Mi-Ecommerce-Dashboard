@@ -4,9 +4,9 @@ import Home from './pages/Home/Home'; // página de inicio
 
 // Estructura general de la UI (Sidebar + Main Area)
 import MainLayout from './components/templates/MainLayout/MainLayout';
-import Profile from './pages/Profile/Profile';
-import NotFound from './pages/NotFound/NotFound';
-import Login from './pages/Login/Login';
+import Profile from './pages/Profile/Profile'; // página de perfil del usuario actual
+import NotFound from './pages/NotFound/NotFound'; // página de error 404 para rutas no encontradas
+import Login from './pages/Login/Login'; // página de inicio de sesión
 import ProtectedRoute from './components/templates/ProtectedRoute/ProtectedRoute'; // componente que protege las rutas privadas
 
 // Páginas de productos
@@ -39,7 +39,7 @@ function App() {
           {/* Productos: React Router prioriza "/products/new" sobre "/products/:id" sin importar el orden */}
           <Route path="/products" element={<ProductsList />} /> {/* Ruta para ver todos los productos*/}
           <Route path="/products/new" element={<ProductForm />} /> {/* Ruta para crear un nuevo producto*/}
-          <Route path="/products/:id" element={<ProductView />} /> {/* Ruta para ver un producto específico*/}
+          <Route path="/products/:id" element={<ProductView />} /> {/* Ruta para ver un producto específico (:id es el identificador dinámico en la URL) */}
           <Route path="/products/:id/edit" element={<ProductView />} /> {/* La edición vive en ProductView, así que /edit abre la misma vista */}
 
           {/* Categorías */}
@@ -66,4 +66,4 @@ function App() {
   );
 }
 
-export default App;
+export default App; // exporta el componente principal de la aplicación

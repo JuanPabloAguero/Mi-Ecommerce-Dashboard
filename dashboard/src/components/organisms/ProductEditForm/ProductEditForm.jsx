@@ -89,7 +89,7 @@ function ProductEditForm({ product, categories, saving, status, onSubmit }) {
   };
 
   return (
-    <form className="product-edit-form" onSubmit={handleSubmit} noValidate>
+    <form className="product-edit-form" onSubmit={handleSubmit} noValidate> {/* noValidate usa la validación propia en lugar de la nativa */}
       <h2>Información</h2>
 
       <FormField label="Nombre" htmlFor="product-name" error={errors.name}>
@@ -139,7 +139,7 @@ function ProductEditForm({ product, categories, saving, status, onSubmit }) {
           value={values.category}
           onChange={(e) => setField('category', e.target.value)}
         >
-          <option value="">Sin categoría</option>
+          <option value="">Sin categoría</option> {/* permite dejar el producto sin categoría asignada */}
           {categories.map((category) => (
             <option key={category.id} value={category.name}>{category.name}</option>
           ))}

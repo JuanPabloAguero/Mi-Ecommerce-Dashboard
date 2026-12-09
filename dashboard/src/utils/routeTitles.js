@@ -25,12 +25,12 @@ const routeTitles = [
 
 // Devuelve el título para una URL; si no coincide con ninguna ruta es un 404
 export function getRouteTitle(pathname, user) {
-  for (const route of routeTitles) {
+  for (const route of routeTitles) { // recorre en orden hasta encontrar la primera ruta que coincida
     const match = matchPath(route.path, pathname); // null si no coincide; si coincide trae los parámetros (ej: { id: '7' })
     if (match) {
       // Algunos títulos dependen del usuario o de la URL (son funciones); el resto son texto fijo
       return typeof route.title === 'function' ? route.title(user, match.params) : route.title;
     }
   }
-  return 'Página no encontrada';
+  return 'Página no encontrada'; // ninguna ruta coincidió (equivale a 404)
 }

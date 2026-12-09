@@ -18,8 +18,8 @@ function Header({ title, onMenuClick, menuOpen, actionsRef }) {
 
       <h1 className="header__title">{title}</h1>
 
-      {/* Espacio vacío al margen derecho: cada página puede mostrar acá su búsqueda y botones */}
-      <div className="header__actions" ref={actionsRef} /> {/* punto de montaje (ref) donde HeaderActions inyecta los controles de cada página */}
+      {/* Punto de montaje (ref) al margen derecho donde HeaderActions inyecta búsqueda y botones */}
+      <div className="header__actions" ref={actionsRef} />
     </header>
   );
 }
