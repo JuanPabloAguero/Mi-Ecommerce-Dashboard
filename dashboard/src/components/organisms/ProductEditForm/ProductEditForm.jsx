@@ -19,13 +19,13 @@ function toFormValues(product) {
   };
 }
 
-// Un campo numérico vacío cuenta como 0 (valor por defecto)
+// Convierte texto a entero o 0 si está vacío
 function toInteger(text) {
   const trimmed = String(text).trim(); // convierte a texto y quita espacios al inicio y final
   return trimmed === '' ? 0 : Number(trimmed); // si quedó vacío devuelve 0; si no, lo convierte a número
 }
 
-// Entero mayor o igual a 0 (en caso de usar decimales en el precio, usar Number.isFinite en lugar de Number.isInteger)
+// Valida si un número es entero y mayor o igual a 0
 function isNonNegativeInteger(text) {
   const number = toInteger(text);
   return Number.isInteger(number) && number >= 0;
@@ -202,6 +202,7 @@ function ProductEditForm({ product, categories, saving, status, onSubmit }) {
       {/* Cancelar vuelve a los datos originales; Guardar envía los cambios */}
       <div className="product-edit-form__buttons">
         <Button variant="secondary" onClick={handleCancel} disabled={saving}>Cancelar</Button>
+        {/* Botón para guardar los cambios (deshabilitado si está guardando, es decir, enviando la petición de guardado a la API del servidor BE) */}
         <Button type="submit" disabled={saving}>{saving ? 'Guardando…' : 'Guardar'}</Button>
       </div>
     </form>

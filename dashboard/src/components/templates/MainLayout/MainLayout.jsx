@@ -58,7 +58,7 @@ function MainLayout() {
 
           {/* Content: ocupa el resto de la altura y es lo único que scrollea */}
           <div className="content" ref={contentRef}>  {/* ref={contentRef} permite controlar el scroll desde el layout */}
-            <Outlet context={{ headerSlot }} /> {/* acá aparece Home, ProductsList, etc.; headerSlot lo leen las páginas con HeaderActions */}
+            <Outlet context={{ headerSlot }} /> {/* acá aparece Home, ProductsList, etc.; headerSlot lo usan las páginas con HeaderActions para añadir sus propios elementos al header (como botones, buscador, etc.)*/}
           </div>
         </main>
 
