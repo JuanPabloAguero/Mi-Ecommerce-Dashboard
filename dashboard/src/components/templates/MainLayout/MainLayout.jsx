@@ -48,7 +48,7 @@ function MainLayout() {
         )}
 
         <main className="main-area">
-          {/* Header: fijo arriba, 72px; el botón de menú ahora vive acá adentro */}
+          {/* Header: fijo arriba, 72px; el botón de menú vive acá adentro */}
           <Header
             title={getRouteTitle(pathname, user)} // título de la ruta actual
             menuOpen={sidebarOpen} // indica si el menú está abierto

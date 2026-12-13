@@ -5,13 +5,13 @@ import './Login.css'; // estilos propios de la página
 
 // Pantalla de inicio de sesión (fuera del MainLayout: no muestra Sidebar)
 function Login() { 
-  const { user, login } = useAuth(); // hook personalizado para obtener el usuario actual
+  const { user, login } = useAuth(); // hook personalizado para obtener el usuario actual y la función de login
   const navigate = useNavigate(); // hook para redirigir al usuario
   const location = useLocation(); // hook para obtener la ubicación actual
   const [email, setEmail] = useState(''); // estado para el email
   const [password, setPassword] = useState(''); // estado para la contraseña
-  const [error, setError] = useState(''); // mensaje para el usuario
-  const [loading, setLoading] = useState(false); // evita enviar el formulario dos veces
+  const [error, setError] = useState(''); // mensaje de error para el usuario
+  const [loading, setLoading] = useState(false); // estado que evita enviar el formulario dos veces junto al atributo disabled del botón
 
   const from = location.state?.from?.pathname || '/home'; // a dónde volver tras el login
 

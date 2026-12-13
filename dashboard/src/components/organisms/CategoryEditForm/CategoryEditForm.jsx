@@ -49,6 +49,7 @@ function CategoryEditForm({ category, existingCategories = [], saving, status, o
   const [touched, setTouched] = useState(false); // indica si la persona usuaria ya editó el campo
   const nameInputRef = useRef(null); // permite llevar el foco al campo si falla al guardar
 
+  // Maneja el cambio en el campo de texto
   const handleChange = (e) => {
     const nextValues = { ...values, name: e.target.value }; // actualiza el valor del campo name
     setValues(nextValues); // actualiza el estado de los valores

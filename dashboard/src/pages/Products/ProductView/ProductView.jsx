@@ -38,9 +38,9 @@ function ProductView() {
     };
   }, [id]); //se ejecuta solo cuando cambia el id
 
-  // Datos de ESTE producto, o null mientras carga (evita mostrar por un instante el producto anterior)
+  // Verifica que lo cargado corresponda al "id" actual de la URL; si no coincide (aún está cargando), devuelve null para no mostrar el producto anterior
   const current = loaded?.id === id ? loaded : null;
-  const product = current?.product;
+  const product = current?.product; // extrae los datos del producto si ya cargó, o undefined si sigue cargando
 
   // Guardar: PUT con todos los atributos; si sale bien, el resumen y el formulario muestran los datos nuevos
   const handleSave = async (payload) => { // payload es el objeto con los datos del producto que se envían al PUT
